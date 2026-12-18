@@ -151,8 +151,8 @@
   var countdown = document.getElementById('johnukkah-countdown');
   if (!countdown) return;
 
-  // Dec. 18, 2026 at 10:00 a.m. Central Standard Time (UTC-6).
-  var firstLighting = new Date('2026-12-18T10:00:00-06:00');
+  // Dec. 18, 2026 at midnight Central Standard Time (UTC-6).
+  var firstLighting = new Date('2026-12-18T00:00:00-06:00');
   var banner = countdown.closest('.countdown-banner');
   var timer = null;
 
