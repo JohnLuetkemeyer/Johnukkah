@@ -144,7 +144,20 @@
     });
     picker.appendChild(button);
   });
-  activateItem(0, false);
+  // Select the current date in Central Time, with endpoints outside the season.
+  var dateParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(new Date());
+  var today = {};
+  dateParts.forEach(function (part) { today[part.type] = Number(part.value); });
+  var dayNumber = 18;
+  if (today.year > 2026 || (today.year === 2026 && today.month === 12 && today.day > 31)) {
+    dayNumber = 31;
+  } else if (today.year === 2026 && today.month === 12 && today.day >= 18) {
+    dayNumber = today.day;
+  }
+  var selectedIndex = calendarItems.findIndex(function (item) { return item.number === dayNumber; });
+  activateItem(selectedIndex >= 0 ? selectedIndex : 0, false);
 })();
 
 (function () {
